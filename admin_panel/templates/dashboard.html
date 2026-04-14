@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>IT Admin Panel — User management overview</p>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card accent">
+    <span class="label">Total Users</span>
+    <span class="value">{{ total }}</span>
+  </div>
+  <div class="stat-card green">
+    <span class="label">Active</span>
+    <span class="value">{{ active }}</span>
+  </div>
+  <div class="stat-card red">
+    <span class="label">Inactive</span>
+    <span class="value">{{ inactive }}</span>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <h2 style="font-size:15px;font-weight:600;">Recent Users</h2>
+    <a href="{{ url_for('users') }}" class="btn btn-ghost btn-sm">View All →</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users[:5] %}
+      <tr>
+        <td>{{ u.name }}</td>
+        <td style="font-family:var(--mono);font-size:12px;color:var(--muted);">{{ u.email }}</td>
+        <td><span class="badge badge-role">{{ u.role }}</span></td>
+        <td>
+          {% if u.active %}
+            <span class="badge badge-active">● Active</span>
+          {% else %}
+            <span class="badge badge-inactive">● Inactive</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>User Management</h1>
+  <p>Manage all company accounts — reset passwords, assign licenses, enable/disable users</p>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <h2 style="font-size:15px;font-weight:600;">All Users ({{ users|length }})</h2>
+    <a href="{{ url_for('create_user') }}" class="btn btn-primary btn-sm">+ New User</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>License</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr id="user-row-{{ u.id }}">
+        <td style="font-weight:500;">{{ u.name }}</td>
+        <td style="font-family:var(--mono);font-size:12px;color:var(--muted);">{{ u.email }}</td>
+        <td><span class="badge badge-role">{{ u.role }}</span></td>
+        <td><span class="badge badge-license">{{ u.license }}</span></td>
+        <td>
+          {% if u.active %}
+            <span class="badge badge-active">● Active</span>
+          {% else %}
+            <span class="badge badge-inactive">● Inactive</span>
+          {% endif %}
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <!-- Reset Password -->
+            <form method="POST" action="{{ url_for('reset_password', user_id=u.id) }}" style="display:inline;">
+              <button class="btn btn-ghost btn-sm" type="submit" title="Reset Password">🔑 Reset Pwd</button>
+            </form>
+
+            <!-- Assign License -->
+            <form method="POST" action="{{ url_for('assign_license', user_id=u.id) }}" style="display:inline;display:flex;gap:4px;">
+              <select name="license" style="padding:4px 8px;font-size:12px;width:110px;">
+                {% for lic in licenses %}
+                  <option value="{{ lic }}" {% if lic == u.license %}selected{% endif %}>{{ lic }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-success btn-sm" type="submit">Assign</button>
+            </form>
+
+            <!-- Toggle Active -->
+            <form method="POST" action="{{ url_for('toggle_user', user_id=u.id) }}" style="display:inline;">
+              {% if u.active %}
+                <button class="btn btn-danger btn-sm" type="submit">Disable</button>
+              {% else %}
+                <button class="btn btn-success btn-sm" type="submit">Enable</button>
+              {% endif %}
+            </form>
+
+            <!-- Delete -->
+            <form method="POST" action="{{ url_for('delete_user', user_id=u.id) }}" style="display:inline;"
+                  onsubmit="return confirm('Delete {{ u.email }}?')">
+              <button class="btn btn-danger btn-sm" type="submit">✕</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
