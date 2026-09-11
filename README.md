@@ -1,4 +1,4 @@
-# IT Support Agent — Decawork Take-Home
+# IT Support Agent 
 
 An AI agent that takes natural-language IT support requests and completes them by
 navigating a browser-based mock admin panel — exactly like a human would.
